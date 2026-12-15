@@ -10,11 +10,16 @@
           {%- else -%}
             {%- assign preview_fit = "fit-contain" -%}
           {%- endif -%}
-          <div class="preview-frame {{ preview_fit }}">
-          {% if entry.preview contains '://' -%}
-          <img class="preview" src="{{ entry.preview }}" alt="{{ entry.title }}">
+          {%- if entry.preview contains '://' -%}
+            {%- assign preview_src = entry.preview -%}
           {%- else -%}
-          <img class="preview" src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="{{ entry.title }}">
+            {%- assign preview_src = entry.preview | prepend: '/assets/img/publication_preview/' | relative_url -%}
+          {%- endif -%}
+          <div class="preview-frame {{ preview_fit }}">
+          {% if entry.preview contains '.mp4' -%}
+          <video class="preview" src="{{ preview_src }}" autoplay loop muted playsinline preload="auto" aria-label="{{ entry.title }}"></video>
+          {%- else -%}
+          <img class="preview" src="{{ preview_src }}" alt="{{ entry.title }}">
           {%- endif -%}
           </div>
         {%- elsif entry.abbr -%}
